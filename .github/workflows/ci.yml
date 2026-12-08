@@ -39,6 +39,7 @@ jobs:
         run: bun run build
 
       - name: 'Automated Version Bump'
+        if: github.event_name == 'push'
         uses: 'phips28/gh-action-bump-version@master'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,6 +52,7 @@ jobs:
           commit-message: 'chore(release): Bump version to {{version}}'
 
       - name: 🚀 Publish to NPM
+        if: github.event_name == 'push'
         run: |
           echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> ~/.npmrc &&
           npm publish --provenance
@@ -60,4 +62,5 @@ jobs:
           NPM_CONFIG_PROVENANCE: true
 
       - name: 🚢 GitHub Release
+        if: github.event_name == 'push'
         run: npx changelogen@latest gh release --token ${{ secrets.GITHUB_TOKEN }}
